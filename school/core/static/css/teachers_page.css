@@ -1,0 +1,115 @@
+/* ======= Global Page Styling ======= */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f4f7fc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ======= Page Header ======= */
+
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 32px;
+    color: #34495e;
+    font-weight: 600;
+}
+
+/* ======= Button Styles ======= */
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 10px 5px;
+    background: #4CAF50;
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+}
+
+.button:hover {
+    background: #2c82c9;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ======= Search Box ======= */
+
+.search-box {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.search-box input {
+    padding: 10px;
+    width: 260px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    font-size: 15px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #2c82c9;
+}
+
+/* ======= Table Styling ======= */
+
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #3498db;
+    color: white;
+    padding: 14px;
+    font-size: 17px;
+}
+
+td {
+    padding: 12px;
+    font-size: 15px;
+    color: #444;
+    border-bottom: 1px solid #eee;
+}
+
+tr:nth-child(even) {
+    background: #f8fbff;
+}
+
+tr:hover {
+    background: #eef7ff;
+}
+
+/* ======= Action Links ======= */
+
+td a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+td a:hover {
+    color: #1d6fa5;
+    text-decoration: underline;
+}

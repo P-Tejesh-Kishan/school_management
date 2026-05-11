@@ -1,0 +1,92 @@
+/* ------ PAGE LAYOUT ------ */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fc;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* ------ CONTAINER ------ */
+.container {
+    background: #ffffff;
+    margin-top: 50px;
+    padding: 35px 40px;
+    width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* ------ HEADING ------ */
+h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-align: center;
+    color: #222;
+    font-weight: 600;
+}
+
+/* ------ FORM ------ */
+form {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #c5c5c5;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: 0.2s ease-in-out;
+}
+
+input:focus {
+    border-color: #4c8bf5;
+    box-shadow: 0 0 4px rgba(76, 139, 245, 0.4);
+    outline: none;
+}
+
+/* ------ BUTTON ------ */
+button {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.25s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* ------ BACK LINK ------ */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 15px;
+    text-decoration: none;
+    color: #4c8bf5;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}

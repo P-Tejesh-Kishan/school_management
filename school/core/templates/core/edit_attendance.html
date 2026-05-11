@@ -1,0 +1,57 @@
+{% load static %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Attendance</title>
+    <link rel="stylesheet" href="{% static 'css/edit_attendance.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Edit Attendance — {{ date }}</h2>
+
+        <a href="{% url 'attendance_history' %}" class="btn-back">⬅ Back to Attendance History</a>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <table>
+                <tr>
+                    <th>Student</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                </tr>
+
+                {% for student in students %}
+                    {% with record=attendance_records|get_item:student.id %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+
+                        <td>
+                            <input type="radio"
+                                   name="attendance_{{ student.id }}"
+                                   value="Present"
+                                   {% if record and record.status == "Present" %}checked{% endif %}>
+                        </td>
+
+                        <td>
+                            <input type="radio"
+                                   name="attendance_{{ student.id }}"
+                                   value="Absent"
+                                   {% if record and record.status == "Absent" %}checked{% endif %}>
+                        </td>
+                    </tr>
+                    {% endwith %}
+                {% endfor %}
+            </table>
+
+            <button type="submit" class="btn-save">Save Changes</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Teacher</title>
+    <link rel="stylesheet" href="{% static 'css/add_teacher.css' %}">
+</head>
+<body>
+    <h1>Add Teacher</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Teacher</button>
+    </form>
+
+    <a href="{% url 'teachers_page' %}">← Back to Teachers Page</a>
+</body>
+</html>

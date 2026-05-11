@@ -1,0 +1,78 @@
+/* General Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f9f9f9;
+}
+
+/* Heading */
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Back Button */
+.btn-back {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.btn-back:hover {
+    background: black;
+}
+
+/* Table Style */
+table {
+    width: 70%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #f0f0f0;
+    color: #444;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: #fafafa;
+}
+
+/* Radio Buttons */
+input[type="radio"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Save Button */
+.btn-save {
+    padding: 10px 20px;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-top: 15px;
+    transition: 0.3s ease;
+}
+
+.btn-save:hover {
+    background: #45a049;
+}

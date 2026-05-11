@@ -1,0 +1,134 @@
+{% load static %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Data</title>
+    <link rel="stylesheet" href="{% static 'css/student_data.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+</head>
+<body>
+
+<h1>Student Data</h1>
+<a href="{% url 'students_page' %}" class="button">Back to Students Page</a>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Roll Number</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Biology</th>
+        <th>English</th>
+        <th>Total Marks</th>
+        <th>Percentage</th>
+        <th>Grade</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.roll_number }}</td>
+        <td>{{ student.maths }}</td>
+        <td>{{ student.physics }}</td>
+        <td>{{ student.chemistry }}</td>
+        <td>{{ student.biology }}</td>
+        <td>{{ student.english }}</td>
+        <td>{{ student.total_marks }}</td>
+        <td>{{ student.get_percentage|floatformat:2 }}%</td>
+        <td>{{ student.grade }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="10">No students added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Average Marks (All Students)</h2>
+
+<canvas id="averageChart" width="600" height="400"></canvas>
+
+<script>
+let chartRendered = false;
+
+// Create chart
+const ctx = document.getElementById('averageChart');
+const averageChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Maths', 'Physics', 'Chemistry', 'Biology', 'English'],
+        datasets: [{
+            label: 'Average Marks',
+            data: [
+                {{ avg_maths }},
+                {{ avg_physics }},
+                {{ avg_chemistry }},
+                {{ avg_biology }},
+                {{ avg_english }}
+            ],
+            backgroundColor: [
+                'rgba(255, 99, 133, 0.6)',
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 206, 86, 0.6)',
+                'rgba(75, 192, 192, 0.6)',
+                'rgba(153, 102, 255, 0.6)'
+            ],
+            borderColor: 'black',
+            borderWidth: 0.5
+        }]
+    },
+    plugins: [ChartDataLabels],
+    options: {
+        responsive: false,
+        animation: {
+            onComplete: () => { chartRendered = true; }
+        },
+        plugins: {
+            datalabels: {
+                color: 'black',
+                anchor: 'end',
+                align: 'top',
+                font: {
+                    weight: 'bold',
+                    size: 10
+                }
+            }
+        }
+    }
+});
+
+// ---- EXPORT FIX ----
+document.getElementById("pdfForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    function exportChart() {
+        if (!chartRendered) {
+            return setTimeout(exportChart, 150);
+        }
+
+        const canvas = document.getElementById("averageChart");
+        const imgURL = canvas.toDataURL("image/png");
+
+        document.getElementById("graphImage").value = imgURL;
+
+        document.getElementById("pdfForm").submit();
+    }
+
+    exportChart();
+});
+</script>
+
+<form id="pdfForm" method="POST" action="{% url 'export_students_pdf' %}">
+    {% csrf_token %}
+    <input type="hidden" id="graphImage" name="graphImage">
+    <button type="submit" class="button">Export to PDF</button>
+</form>
+<a href="{% url 'export_students_excel' %}" class="button">Export to Excel</a>
+
+</body>
+</html>
+

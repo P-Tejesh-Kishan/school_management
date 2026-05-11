@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Teacher</title>
+    <link rel="stylesheet" href="{% static 'css/delete_teacher.css' %}">
+
+</head>
+<body>
+<div class="container">
+    <h1>Delete Teacher</h1>
+
+    <p>Are you sure you want to delete <strong>{{ teacher.name }}</strong>?</p>
+
+    <form method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'teachers_page' %}" class="button">Cancel</a>
+</div>
+</body>
+</html>

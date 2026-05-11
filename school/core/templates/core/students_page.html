@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students Page</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/students_page.css' %}">
+</head>
+<body>
+
+<h1>Students Page</h1>
+
+<a href="{% url 'main_page' %}" class="button">Back to Main Page</a>
+<a href="{% url 'add_student' %}" class="button">Add Student</a>
+<a href="{% url 'student_data' %}" class="button">Data</a>
+<a href="{% url 'attendance_page' %}" class="button">Attendance</a>
+
+<!-- Search Box -->
+<!-- Search + Sorting Box -->
+<form method="GET" class="search-box">
+    <input type="text" name="q" placeholder="Search Student by Name or Roll Number..." value="{{ query }}">
+    <button type="submit">Search</button>
+
+    <!-- Sort Dropdown -->
+    <select name="sort" onchange="this.form.submit()">
+        <option value="">Sort</option>
+        <option value="highest" {% if sort == 'highest' %}selected{% endif %}>
+            Highest Total Marks
+        </option>
+    </select>
+</form>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Roll Number</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Biology</th>
+        <th>English</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.roll_number }}</td>
+        <td>{{ student.maths }}</td>
+        <td>{{ student.physics }}</td>
+        <td>{{ student.chemistry }}</td>
+        <td>{{ student.biology }}</td>
+        <td>{{ student.english }}</td>
+        <td>
+            <a href="{% url 'edit_student' student.id %}">Edit</a> |
+            <a href="{% url 'delete_student' student.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="8">No student found.</td></tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

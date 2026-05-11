@@ -1,0 +1,87 @@
+{% load static %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="/static/css/attendance_page.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2 class="title">Attendance</h2>
+
+        <!-- Date Selection Form -->
+        <form method="GET" class="date-form">
+            <label><strong>Select Date:</strong></label>
+
+            <input type="date" name="date"
+                   value="{{ selected_date|date:'Y-m-d' }}">
+
+            <button type="submit" class="btn primary">Load</button>
+
+            <a href="{% url 'students_page' %}" class="btn back">
+                ⬅ Back to Students Page
+            </a>
+        </form>
+
+        <!-- Attendance Form -->
+        <form method="POST" class="attendance-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="date"
+                   value="{{ selected_date|date:'Y-m-d' }}">
+
+            <table class="attendance-table">
+                <tr>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>
+                        <select name="status_{{ student.id }}" class="status-select">
+
+                            <option value="Present"
+                                {% if attendance_dict|get_item:student.id == "Present" %}
+                                    selected
+                                {% endif %}>
+                                Present
+                            </option>
+
+                            <option value="Absent"
+                                {% if attendance_dict|get_item:student.id == "Absent" %}
+                                    selected
+                                {% endif %}>
+                                Absent
+                            </option>
+
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <button type="submit" class="btn save">Save Attendance</button>
+        </form>
+
+        <a href="{% url 'attendance_history' %}" class="btn history">
+            📄 Attendance History
+        </a>
+
+    </div>
+
+</body>
+</html>
+
+
+
+
+

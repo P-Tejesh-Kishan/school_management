@@ -1,0 +1,112 @@
+/* Attendance Page */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7ff;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* DATE FORM */
+.date-form {
+    margin-bottom: 25px;
+}
+
+.date-form input[type="date"] {
+    padding: 8px 12px;
+    font-size: 15px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+/* GENERAL BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.25s ease;
+    cursor: pointer;
+}
+
+/* Primary Load Button */
+.btn.primary {
+    background-color: #4255ff;
+}
+.btn.primary:hover {
+    background-color: #2e3ed1;
+}
+
+/* Back Button */
+.btn.back {
+    background: #43a047;
+    margin-left: 10px;
+}
+.btn.back:hover {
+    background: #3d8f40;
+}
+
+/* Save Button */
+.btn.save {
+    background: #28a745;
+    margin-top: 20px;
+}
+.btn.save:hover {
+    background: #1f8b38;
+}
+
+/* History Button */
+.btn.history {
+    background: #ff9800;
+    margin-top: 20px;
+    display: inline-block;
+}
+.btn.history:hover {
+    background: #e68900;
+}
+
+/* TABLE */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.attendance-table th {
+    background: #e6e9ff;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.attendance-table td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Select dropdown */
+.status-select {
+    padding: 7px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #888;
+}

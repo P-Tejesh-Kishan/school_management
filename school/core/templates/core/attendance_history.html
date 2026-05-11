@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance History</title>
+    <link rel="stylesheet" href="{% static 'css/attendance_history.css' %}">
+</head>
+
+<body>
+    <h1>Attendance History</h1>
+
+    <a href="{% url 'attendance_page' %}" class="button">Back to Attendance</a>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Total Students</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for record in history %}
+        <tr>
+            <td>{{ record.date }}</td>
+            <td>{{ record.total_students }}</td>
+            <td>{{ record.present_count }}</td>
+            <td>{{ record.absent_count }}</td>
+            <td>
+                <a class="button" href="{% url 'edit_attendance' record.date %}">View / Edit</a>
+                <a href="{% url 'delete_attendance' record.date %}" 
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('Are you sure you want to delete attendance for this date?');">
+           Delete
+        </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No attendance records yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

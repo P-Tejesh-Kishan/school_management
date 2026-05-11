@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Management Main Page</title>
+    <link rel="stylesheet" href="{% static 'css/main_page.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>School Management System</h1>
+
+        <a href="{% url 'teachers_page' %}" class="button">Teachers</a>
+        <a href="{% url 'students_page' %}" class="button">Students</a>
+
+        <!-- 🆕 AI Assistant Button -->
+        <a href="{% url 'ai_page' %}" class="button">AI Assistant</a>
+
+    </div>
+
+</body>
+</html>

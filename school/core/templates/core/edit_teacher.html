@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Teacher</title>
+    <link rel="stylesheet" href="{% static 'css/edit_teacher.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Edit Teacher</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <a href="{% url 'teachers_page' %}" class="back-link">← Back to Teachers Page</a>
+</div>
+
+</body>
+</html>
+
